@@ -1,0 +1,14 @@
+[
+  {"id": "crispr", "title": "Les ciseaux génétiques CRISPR-Cas9", "year": 2012, "room": "Santé", "status": "reel",
+   "text": "Emmanuelle Charpentier et Jennifer Doudna ont mis au point les ciseaux génétiques CRISPR-Cas9. Cet outil permet de modifier l'ADN avec précision. Elles ont reçu le prix Nobel de chimie en 2020.",
+   "source": "https://www.nobelprize.org/prizes/chemistry/2020/summary/"},
+  {"id": "webb", "title": "Le télescope spatial James Webb", "year": 2021, "room": "Espace", "status": "reel",
+   "text": "Le télescope James Webb a été lancé le 25 décembre 2021. Il observe l'Univers en lumière infrarouge et étudie des galaxies très lointaines.",
+   "source": "https://science.nasa.gov/mission/webb/"},
+  {"id": "filet-bleu", "title": "Le Filet Bleu", "year": 2038, "room": "Océans", "status": "imagine",
+   "text": "Dans notre futur imaginé, le Filet Bleu est une flotte de petits robots solaires. Elle ramasse le plastique dans les océans sans blesser les animaux.",
+   "source": ""},
+  {"id": "voix-libre", "title": "Voix Libre", "year": 2034, "room": "Inclusion", "status": "imagine",
+   "text": "Dans notre futur imaginé, Voix Libre traduit toutes les langues des signes en parole, et la parole en signes, en temps réel.",
+   "source": ""}
+]
