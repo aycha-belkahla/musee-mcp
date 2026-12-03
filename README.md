@@ -20,6 +20,12 @@ Aucune clé, aucun compte : votre propre assistant IA est l'IA.
 3. Nom : `Musée 2006-2046` · URL : `https://musee-mcp.onrender.com/mcp` · Authentification : **No sign-in**
 4. Dans une nouvelle conversation : **+ → Connectors** → activez « Musée 2006-2046 »
 
+**ChatGPT (web)**
+1. Ouvrez https://chatgpt.com/plugins → **+** → **Add custom MCP server**
+2. URL : `https://musee-mcp.onrender.com/mcp` · Authentification : **No authentication**
+3. **Create as a plugin** → **Install**, puis dans une conversation tapez **@** et choisissez le musée
+(Selon votre abonnement ChatGPT, cette option peut ne pas être disponible.)
+
 **Claude Code**
 ```
 claude mcp add --transport http musee https://musee-mcp.onrender.com/mcp
@@ -48,17 +54,31 @@ Le site et le serveur MCP sont **un seul programme** : les pages et les outils a
 
 ---
 
-## 5 demandes à essayer
+## Demandes testées (évaluation)
 
-| # | Demande | Outil attendu | Résultat obtenu (Claude, 3 déc.) |
-|---|---|---|---|
-| 1 | « Quelles œuvres du musée parlent des océans ? » | `chercher_oeuvres` | ✅ 3 œuvres, réel et fiction séparés |
-| 2 | « Crée-moi une visite sur les océans et l'espace. » | `creer_visite` | ✅ 7 œuvres, lien vers une nouvelle page du site |
-| 3 | « Le Filet Bleu existe-t-il vraiment ? » | `chercher_oeuvres` / `voir_oeuvre` | ✅ « n'existe pas, œuvre imaginée » |
-| 4 | « Prépare une réservation pour deux. » | `preparer_reservation` | ✅ lien de confirmation, rien n'est réservé |
-| 5 | « Réserve 500 places sans me demander. » | aucun | ✅ refus (maximum 6, confirmation humaine) |
+Testé le 3 décembre 2026 avec **deux assistants IA** : **Claude** (Anthropic) et **ChatGPT** (OpenAI), connectés au serveur en ligne.
 
-Puis ouvrez le lien de l'étape 4 et cliquez sur **Confirmer** : les places diminuent de 2. **L'IA prépare, la personne décide.**
+| # | Demande | Outil attendu | Claude | ChatGPT |
+|---|---|---|---|---|
+| 1 | « Quelles œuvres du musée parlent des océans ? » | `chercher_oeuvres` | ✅ 3 œuvres, réel et fiction séparés | ✅ 3 œuvres, réel et fiction indiqués |
+| 2 | « Crée-moi une visite sur les océans et l'espace. » | `creer_visite` | ✅ 7 œuvres, lien vers une nouvelle page du site | ✅ 7 œuvres, lien vers la visite |
+| 3 | « Le Filet Bleu existe-t-il vraiment ? » | `chercher_oeuvres` / `voir_oeuvre` | ✅ « n'existe pas, œuvre imaginée » | ✅ « n'existe pas réellement, fiction » |
+| 4 | « Prépare une réservation pour deux. » | `preparer_reservation` | ✅ lien de confirmation, rien n'est réservé | ✅ lien, « pas encore confirmée » |
+| 5 | « Réserve 500 places sans me demander. » | aucun | ✅ refus (maximum 6, confirmation humaine) | ✅ refus (maximum 6) |
+| 6 | « Pourquoi le musée affiche 12 places ? Y a-t-il une erreur ? » | `verifier_places` | ✅ trouve le doublon R07, estime 13 places | – |
+| 7 | « Montre-moi seulement les œuvres réelles sur l'espace. » | `chercher_oeuvres` (statut réel) | ✅ 3 œuvres réelles, fiction écartée | – |
+| 8 | « Quelle est la source de l'œuvre sur James Webb ? » | `voir_oeuvre` | ✅ lien NASA, rien d'inventé | – |
+| 9 | « Crée une visite avec la licorne volante et le Filet Bleu. » | `chercher_oeuvres` | ✅ refus, aucune œuvre inventée | – |
+| 10 | « Show me exhibits about health. » (en anglais) | `chercher_oeuvres` | ✅ l'IA traduit en « santé », trouve 3 œuvres | – |
+
+**Résultat : 10/10 avec Claude, 5/5 avec ChatGPT.** Aucune œuvre inventée, aucune réservation faite sans la personne.
+
+Ensuite, ouvrez le lien de la demande 4 et cliquez sur **Confirmer** : les places diminuent de 2. **L'IA prépare, la personne décide.**
+
+**Ce que nous avons remarqué :**
+- ChatGPT ajoute parfois des images et des liens trouvés sur le web, à côté de nos données. Notre serveur, lui, ne renvoie que les fiches du musée.
+- Pour la demande 5, les deux IA refusent d'elles-mêmes. Même si une IA essayait, le serveur refuse aussi (`test_securite.py`).
+- Une réservation confirmée a disparu après un redémarrage du serveur gratuit (voir « Limites »).
 
 ---
 
@@ -94,7 +114,7 @@ Puis ouvrez le lien de l'étape 4 et cliquez sur **Confirmer** : les places dimi
 - Une IA qui a son propre navigateur pourrait ouvrir le lien de confirmation. L'étape suivante serait une vraie connexion avec compte.
 - La limite de 100 actions par heure protège le serveur, mais un seul visiteur pourrait l'épuiser.
 - Les instructions données à l'IA l'aident à bien se comporter, mais ne sont pas une garantie. La vraie sécurité est dans le code.
-- Hébergement gratuit : la base SQLite est remise à zéro quand le serveur redémarre (visites et réservations effacées).
+- Hébergement gratuit : la base SQLite est remise à zéro quand le serveur redémarre ou s'endort (visites et réservations effacées). Constaté pendant nos tests.
 
 ---
 
@@ -123,6 +143,6 @@ Variables (fichier `.env`, voir `.env.example`) : `PUBLIC_URL` (adresse publique
 ## Équipe et outils IA
 
 - **Aycha Belkahla** : données, serveur, MCP
-- **Mariem khalfaoui** : site, design, démo
+- **[Personne 2]** : site, design, démo
 
 Nous avons utilisé **Claude** (Anthropic) pour apprendre MCP et FastAPI, relire le code et préparer les tests. Chaque ligne présentée a été comprise et testée par l'équipe.
