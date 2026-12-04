@@ -4,11 +4,39 @@
 <title>Musée 2006–2046</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<header><h1>Musée 2006–2046</h1><p>Les réussites de l'humanité, réelles et imaginées.</p></header>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Musée virtuel · 2006 – 2046</p>
+    <h1>Les réussites <span class="accent">de l'humanité</span></h1>
+    <p class="lead">Vingt ans de vraies découvertes, vingt ans de futurs imaginés. Visitez-le vous-même… ou demandez à votre IA de vous guider.</p>
+    <div class="hero-grid">
+      <section class="panel" aria-labelledby="ia">
+        <h2 id="ia">Visitez avec votre IA</h2>
+        <p>Connectez votre assistant à notre serveur MCP :</p>
+        <div class="mcp-row"><code id="mcp"></code><button id="copy" class="btn-gold" type="button">Copier</button></div>
+        <p class="try">Essayez : « Crée-moi une visite sur les océans et l'espace. »</p>
+      </section>
+      <section class="panel" aria-labelledby="pl">
+        <h2 id="pl">Visite guidée sur place</h2>
+        <p class="places-big" id="places-n" aria-hidden="true">–</p>
+        <p id="places" role="status">Chargement…</p>
+        <p>Une IA peut préparer votre réservation. C'est toujours vous qui confirmez.</p>
+      </section>
+    </div>
+  </div>
+</header>
 <main id="main" tabindex="-1">
-<section aria-labelledby="ia"><h2 id="ia">Visitez avec votre IA</h2>
-<p>Connectez votre assistant à notre serveur MCP : <code id="mcp"></code></p>
-<p>Essayez : « Crée-moi une visite sur les océans et l'espace. »</p></section>
-<section aria-labelledby="pl"><h2 id="pl">Visite guidée</h2><p id="places" role="status">Chargement…</p></section>
-<section aria-labelledby="col"><h2 id="col">La collection</h2><div id="list"></div></section>
-</main><script src="common.js"></script><script src="index.js"></script></body></html>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="col">La collection</h2>
+      <div class="filters" role="group" aria-label="Filtrer les œuvres">
+        <button type="button" data-f="" aria-pressed="true">Toutes</button>
+        <button type="button" data-f="reel" aria-pressed="false">Réelles</button>
+        <button type="button" data-f="imagine" aria-pressed="false">Imaginées</button>
+      </div>
+    </div>
+    <div id="list" aria-labelledby="col"></div>
+  </div>
+</main>
+<footer><div class="wrap">Les œuvres « Réel » ont une source vérifiée. Les œuvres « Imaginé » sont de la fiction. Nuit de l'Info 2026.</div></footer>
+<script src="common.js"></script><script src="index.js"></script></body></html>

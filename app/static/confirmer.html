@@ -2,6 +2,17 @@
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Confirmer la réservation</title><link rel="stylesheet" href="style.css"></head>
-<body><main><a href="/">Retour au musée</a><h1>Confirmer la réservation</h1>
-<p id="msg" role="status">Chargement…</p><button id="ok" hidden>Confirmer la réservation</button>
-</main><script src="common.js"></script><script src="confirmer.js"></script></body></html>
+<body>
+<header class="page-head"><div class="wrap">
+  <a href="/">← Retour au musée</a>
+  <h1>Confirmer la réservation</h1>
+  <p>Une IA peut préparer. Seule une personne peut confirmer.</p>
+</div></header>
+<main id="main"><div class="wrap">
+  <div class="confirm-box">
+    <p id="msg" class="msg" role="status">Chargement…</p>
+    <button id="ok" class="btn-gold btn-big" type="button" hidden>Confirmer la réservation</button>
+    <p class="note">Ce lien ne fonctionne qu'une fois et expire après 15 minutes.</p>
+  </div>
+</div></main>
+<script src="common.js"></script><script src="confirmer.js"></script></body></html>

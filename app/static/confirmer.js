@@ -7,7 +7,8 @@ $("ok").addEventListener("click", async () => {
   $("ok").disabled = true;
   try {
     const d = await api("/api/bookings/confirm", { token });
-    $("msg").textContent = `Réservation ${d.ref} confirmée : ${d.places} place(s).`;
+    $("msg").textContent = `✓ Réservation ${d.ref} confirmée : ${d.places} place(s). Il reste ${d.places_left} places.`;
+    $("msg").classList.add("done");
     $("ok").hidden = true;
   } catch (e) { $("msg").textContent = e.message; $("ok").disabled = false; }
 });
