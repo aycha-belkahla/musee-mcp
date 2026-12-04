@@ -143,6 +143,6 @@ Variables (fichier `.env`, voir `.env.example`) : `PUBLIC_URL` (adresse publique
 ## Équipe et outils IA
 
 - **Aycha Belkahla** : données, serveur, MCP
-- **[Personne 2]** : site, design, démo
+- **Mariem Khalfaoui** : site, design, démo
 
 Nous avons utilisé **Claude** (Anthropic) pour apprendre MCP et FastAPI, relire le code et préparer les tests. Chaque ligne présentée a été comprise et testée par l'équipe.
