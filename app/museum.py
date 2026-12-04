@@ -55,6 +55,10 @@ def url(path):
     return os.getenv("PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/") + path
 
 
+def chronos_url():
+    return os.getenv("CHRONOS_URL", "").rstrip("/")
+
+
 def words(text):
     text = unicodedata.normalize("NFD", text.lower())
     text = "".join(c for c in text if unicodedata.category(c) != "Mn")
@@ -78,7 +82,12 @@ def search(query, status="", k=5):
 def get_exhibit(exhibit_id):
     if exhibit_id not in BY_ID:
         raise MuseumError("Œuvre inconnue. Utilisez chercher_oeuvres pour obtenir un identifiant.")
-    return BY_ID[exhibit_id]
+    item = dict(BY_ID[exhibit_id])
+    base = chronos_url()
+    if base:
+        cid = item.get("chronos_id", item["id"])
+        item["chronos_3d_link"] = f"{base}/fr?exhibit={cid}"
+    return item
 
 
 def create_tour(title, exhibit_ids):
@@ -94,7 +103,18 @@ def create_tour(title, exhibit_ids):
     with db() as c:
         count_write(c)
         c.execute("INSERT INTO tours VALUES (?, ?, ?, ?)", (tour_id, title, json.dumps(ids), time.time()))
-    return {"id": tour_id, "title": title, "exhibits": ids, "link": url(f"/visite.html#{tour_id}")}
+    chronos_ids = [BY_ID[i].get("chronos_id", i) for i in ids]
+    res = {
+        "id": tour_id,
+        "title": title,
+        "exhibits": ids,
+        "chronos_ids": chronos_ids,
+        "link": url(f"/visite.html#{tour_id}"),
+    }
+    base = chronos_url()
+    if base:
+        res["chronos_3d_link"] = f"{base}/fr?tour=" + ",".join(chronos_ids)
+    return res
 
 
 def get_tour(tour_id):
@@ -102,7 +122,12 @@ def get_tour(tour_id):
         row = c.execute("SELECT * FROM tours WHERE id = ?", (tour_id,)).fetchone()
     if not row:
         raise MuseumError("Visite introuvable.")
-    return {"title": row["title"], "exhibits": [BY_ID[i] for i in json.loads(row["items"]) if i in BY_ID]}
+    items = [BY_ID[i] for i in json.loads(row["items"]) if i in BY_ID]
+    return {
+        "title": row["title"],
+        "exhibits": items,
+        "chronos_ids": [e.get("chronos_id", e["id"]) for e in items],
+    }
 
 
 def _check(c):
