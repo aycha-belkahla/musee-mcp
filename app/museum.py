@@ -8,6 +8,7 @@ BY_ID = {e["id"]: e for e in EXHIBITS}
 CAPACITY = 30
 PENDING_SECONDS = 15 * 60
 MAX_WRITES_PER_HOUR = 100
+DEFAULT_CHRONOS_URL = "https://chronos-2046-n2i.haithem24433517.workers.dev"
 SEED = [("R01", 6), ("R02", 5), ("R03", 4), ("R07", 1), ("R08", 1), ("R07", 1)]  # R07 twice, on purpose
 STOP = set("a au aux avec ce ces dans de des du elle en et il je la le les mon ou par pour que qui sur un une".split())
 
@@ -56,7 +57,7 @@ def url(path):
 
 
 def chronos_url():
-    return os.getenv("CHRONOS_URL", "").rstrip("/")
+    return os.getenv("CHRONOS_URL", DEFAULT_CHRONOS_URL).rstrip("/")
 
 
 def words(text):
