@@ -2,12 +2,13 @@
 
 **Le serveur MCP officiel du musée virtuel 3D/2D *CHRONOS 2046 : Le Musée des Réussites de l'Humanité (2006–2046)*, que votre assistant IA peut explorer et piloter.**
 
-- Site national (Musée 3D/2D) : https://github.com/ademhmila/lemons-le-mus-e-des-r-ussites-de-l-Humanit-
-- Borne Terminal IA & MCP : intégrée directement dans la **Borne Atari #5 (`arcade-5`)** de *CHRONOS 2046*
+- Site national en ligne (Musée 3D/2D) : https://chronos-2046-n2i.haithem24433517.workers.dev
+- Borne Terminal IA & MCP dans le musée 3D (Atari #5) : https://chronos-2046-n2i.haithem24433517.workers.dev/fr?arcade=arcade-5
+- Dépôt Git du site national : https://github.com/ademhmila/lemons-le-mus-e-des-r-ussites-de-l-Humanit-
 - Interface & Serveur MCP : `https://musee-mcp.onrender.com/mcp`
 - Défi : **IA qu'à demander** (Cyberg), Nuit de l'Info 2026
 
-> ⏱ Hébergement gratuit : le serveur s'endort après 15 minutes sans visite. La première ouverture peut prendre environ 50 secondes.
+> ⏱ Hébergement gratuit : le serveur Render s'endort après 15 minutes sans visite. La première ouverture peut prendre environ 50 secondes.
 
 ---
 
@@ -18,7 +19,7 @@ Ce serveur MCP est **branché directement sur le musée 3D/2D *CHRONOS 2046*** :
 2. **Pont bidirectionnel 3D (`?tour=`, `?exhibit=` & `postMessage`)** :
    - Chaque fiche d'œuvre (`chronos_id`) correspond aux sculptures 3D de *CHRONOS 2046* (`crispr-2012`, `jwst-2022`, `agentic-ai-2036`, `quantum-2046`, `n2i-20years-2006`…).
    - Depuis une visite créée par l'IA (`visite.html`) ou une fiche d'œuvre, le bouton **« Lancer cette visite en 3D (CHRONOS 2046) »** envoie un événement `postMessage` (`chronos:open_tour` / `chronos:open_exhibit`) qui ferme la borne et lance immédiatement la visite guidée **MÉMO-20** dans le musée 3D.
-   - Si `CHRONOS_URL` est défini côté serveur, `creer_visite` et `voir_oeuvre` renvoient aussi un lien `chronos_3d_link` ouvrant directement le musée 3D sur les œuvres choisies.
+   - `creer_visite` et `voir_oeuvre` renvoient également `chronos_3d_link` pointant directement vers `https://chronos-2046-n2i.haithem24433517.workers.dev/fr?tour=...` et `/fr?exhibit=...`.
 
 ---
 
@@ -55,8 +56,8 @@ claude mcp add --transport http musee https://musee-mcp.onrender.com/mcp
 | Outil | Ce qu'il fait | Type |
 |---|---|---|
 | `chercher_oeuvres` | Cherche des œuvres par mots-clés (filtre réel / imaginé) | Lecture |
-| `voir_oeuvre` | Donne la fiche complète d'une œuvre, avec sa source et son `chronos_id` | Lecture |
-| `creer_visite` | Crée sur le site une visite sur mesure (2 à 8 œuvres) et renvoie son lien + `chronos_ids` | Action |
+| `voir_oeuvre` | Donne la fiche complète d'une œuvre, avec sa source, `chronos_id` et `chronos_3d_link` | Lecture |
+| `creer_visite` | Crée sur le site une visite sur mesure (2 à 8 œuvres) et renvoie son lien + `chronos_ids` + `chronos_3d_link` | Action |
 | `verifier_places` | Explique le nombre de places affiché et repère une ligne en double | Lecture |
 | `preparer_reservation` | Prépare une demande de 1 à 6 places, **sans réserver** | Action, non finale |
 
@@ -136,7 +137,7 @@ Tests (dans un deuxième terminal) :
 Variables (fichier `.env`, voir `.env.example`) :
 - `PUBLIC_URL` : adresse publique exacte, sans `/` final
 - `DB_PATH` : chemin de la base SQLite
-- `CHRONOS_URL` : (optionnel) URL du site national *CHRONOS 2046* pour générer `chronos_3d_link` dans les réponses MCP
+- `CHRONOS_URL` : URL du site national *CHRONOS 2046* (défaut : `https://chronos-2046-n2i.haithem24433517.workers.dev`)
 
 **Technologies :** Python, FastAPI, SDK MCP Python 2.x (transport Streamable HTTP), SQLite, HTML/CSS/JS sans framework. Hébergé sur Render (gratuit) et intégré dans *CHRONOS 2046* (Next.js + Three.js + Cloudflare Workers).
 
