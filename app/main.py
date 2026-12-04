@@ -14,7 +14,7 @@ from app import museum
 from app.mcp_server import mcp
 
 PUBLIC = os.getenv("PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/")
-CHRONOS = os.getenv("CHRONOS_URL", "").rstrip("/")
+CHRONOS = museum.chronos_url()
 LOCAL = ["127.0.0.1:*", "localhost:*"]
 ALLOWED_ORIGINS = [PUBLIC, *("http://" + h for h in LOCAL)]
 if CHRONOS:
