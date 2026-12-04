@@ -1,0 +1,16 @@
+{
+  "title": {
+    "fr": "Terminal IA & Serveur MCP",
+    "en": "AI Terminal & MCP Server",
+    "ar": "محطة الذكاء الاصطناعي وخادم MCP"
+  },
+  "subtitle": {
+    "fr": "Défi IA qu’à demander — Connectez Claude/ChatGPT au musée & lancez des visites 3D",
+    "en": "MCP Challenge — Connect Claude/ChatGPT to the museum & launch 3D tours",
+    "ar": "تحدي MCP — اربط Claude أو ChatGPT بالمتحف وأطلق جولات ثلاثية الأبعاد"
+  },
+  "sponsor": "Cyberg — IA qu’à demander (Lemons)",
+  "accentColor": "#C084FC",
+  "controlsHint": "Claude / ChatGPT / Cursor + Mouse",
+  "entryPath": "/"
+}
