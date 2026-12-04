@@ -1,12 +1,24 @@
-# Musée 2006–2046, prêt pour l'IA
+# Musée 2006–2046 (CHRONOS 2046), prêt pour l'IA
 
-**Un musée virtuel des réussites de l'humanité (2006–2046), que votre assistant IA peut explorer et utiliser grâce à un serveur MCP.**
+**Le serveur MCP officiel du musée virtuel 3D/2D *CHRONOS 2046 : Le Musée des Réussites de l'Humanité (2006–2046)*, que votre assistant IA peut explorer et piloter.**
 
-- Site : https://musee-mcp.onrender.com
-- Serveur MCP : `https://musee-mcp.onrender.com/mcp`
+- Site national (Musée 3D/2D) : https://github.com/ademhmila/lemons-le-mus-e-des-r-ussites-de-l-Humanit-
+- Borne Terminal IA & MCP : intégrée directement dans la **Borne Atari #5 (`arcade-5`)** de *CHRONOS 2046*
+- Interface & Serveur MCP : `https://musee-mcp.onrender.com/mcp`
 - Défi : **IA qu'à demander** (Cyberg), Nuit de l'Info 2026
 
 > ⏱ Hébergement gratuit : le serveur s'endort après 15 minutes sans visite. La première ouverture peut prendre environ 50 secondes.
+
+---
+
+## Intégration au site national *CHRONOS 2046*
+
+Ce serveur MCP est **branché directement sur le musée 3D/2D *CHRONOS 2046*** :
+1. **Dans le musée 3D (Rotonde)** : les 4 premières bornes Atari accueillent les jeux de l'équipe, et la **Borne Atari #5 (`Terminal IA & Serveur MCP`)** charge cette interface via `/chronos-arcade.json`.
+2. **Pont bidirectionnel 3D (`?tour=`, `?exhibit=` & `postMessage`)** :
+   - Chaque fiche d'œuvre (`chronos_id`) correspond aux sculptures 3D de *CHRONOS 2046* (`crispr-2012`, `jwst-2022`, `agentic-ai-2036`, `quantum-2046`, `n2i-20years-2006`…).
+   - Depuis une visite créée par l'IA (`visite.html`) ou une fiche d'œuvre, le bouton **« Lancer cette visite en 3D (CHRONOS 2046) »** envoie un événement `postMessage` (`chronos:open_tour` / `chronos:open_exhibit`) qui ferme la borne et lance immédiatement la visite guidée **MÉMO-20** dans le musée 3D.
+   - Si `CHRONOS_URL` est défini côté serveur, `creer_visite` et `voir_oeuvre` renvoient aussi un lien `chronos_3d_link` ouvrant directement le musée 3D sur les œuvres choisies.
 
 ---
 
@@ -43,8 +55,8 @@ claude mcp add --transport http musee https://musee-mcp.onrender.com/mcp
 | Outil | Ce qu'il fait | Type |
 |---|---|---|
 | `chercher_oeuvres` | Cherche des œuvres par mots-clés (filtre réel / imaginé) | Lecture |
-| `voir_oeuvre` | Donne la fiche complète d'une œuvre, avec sa source | Lecture |
-| `creer_visite` | Crée sur le site une visite sur mesure (2 à 8 œuvres) et renvoie son lien | Action |
+| `voir_oeuvre` | Donne la fiche complète d'une œuvre, avec sa source et son `chronos_id` | Lecture |
+| `creer_visite` | Crée sur le site une visite sur mesure (2 à 8 œuvres) et renvoie son lien + `chronos_ids` | Action |
 | `verifier_places` | Explique le nombre de places affiché et repère une ligne en double | Lecture |
 | `preparer_reservation` | Prépare une demande de 1 à 6 places, **sans réserver** | Action, non finale |
 
@@ -75,11 +87,6 @@ Testé le 3 décembre 2026 avec **deux assistants IA** : **Claude** (Anthropic) 
 
 Ensuite, ouvrez le lien de la demande 4 et cliquez sur **Confirmer** : les places diminuent de 2. **L'IA prépare, la personne décide.**
 
-**Ce que nous avons remarqué :**
-- ChatGPT ajoute parfois des images et des liens trouvés sur le web, à côté de nos données. Notre serveur, lui, ne renvoie que les fiches du musée.
-- Pour la demande 5, les deux IA refusent d'elles-mêmes. Même si une IA essayait, le serveur refuse aussi (`test_securite.py`).
-- Une réservation confirmée a disparu après un redémarrage du serveur gratuit (voir « Limites »).
-
 ---
 
 ## Réel ou imaginé
@@ -87,7 +94,7 @@ Ensuite, ouvrez le lien de la demande 4 et cliquez sur **Confirmer** : les place
 - **Réel** (2006–2026) : un fait vérifié, avec une source que nous avons ouverte et lue.
 - **Imaginé** (2027–2046) : de la fiction, sans source. Le texte commence par « Dans notre futur imaginé ».
 
-15 œuvres dans 5 salles : Santé, Espace, Océans, Climat, Inclusion.
+18 œuvres réparties dans les salles du musée (Santé, Espace, Océans, Climat, Inclusion), synchronisées avec *CHRONOS 2046*.
 
 ---
 
@@ -108,14 +115,6 @@ Ensuite, ouvrez le lien de la demande 4 et cliquez sur **Confirmer** : les place
 
 **Testé :** `test_securite.py` essaie 16 attaques (injection SQL, script dans un titre, œuvre inventée, 0 / 7 / 500 / -1 / 2,5 / « deux » places, faux lien, lien réutilisé, requête de 100 Ko, mauvais hôte, autre site). **16/16 bloquées.**
 
-### Limites (honnêtement)
-
-- Il n'y a pas de comptes : tout le monde peut lire, créer une visite ou préparer une demande.
-- Une IA qui a son propre navigateur pourrait ouvrir le lien de confirmation. L'étape suivante serait une vraie connexion avec compte.
-- La limite de 100 actions par heure protège le serveur, mais un seul visiteur pourrait l'épuiser.
-- Les instructions données à l'IA l'aident à bien se comporter, mais ne sont pas une garantie. La vraie sécurité est dans le code.
-- Hébergement gratuit : la base SQLite est remise à zéro quand le serveur redémarre ou s'endort (visites et réservations effacées). Constaté pendant nos tests.
-
 ---
 
 ## Lancer en local
@@ -134,9 +133,12 @@ Tests (dans un deuxième terminal) :
 .\.venv\Scripts\python test_securite.py http://127.0.0.1:8000
 ```
 
-Variables (fichier `.env`, voir `.env.example`) : `PUBLIC_URL` (adresse publique exacte, sans `/` final) et `DB_PATH`.
+Variables (fichier `.env`, voir `.env.example`) :
+- `PUBLIC_URL` : adresse publique exacte, sans `/` final
+- `DB_PATH` : chemin de la base SQLite
+- `CHRONOS_URL` : (optionnel) URL du site national *CHRONOS 2046* pour générer `chronos_3d_link` dans les réponses MCP
 
-**Technologies :** Python, FastAPI, SDK MCP Python 2.x (transport Streamable HTTP), SQLite, HTML/CSS/JS sans framework. Hébergé sur Render (gratuit).
+**Technologies :** Python, FastAPI, SDK MCP Python 2.x (transport Streamable HTTP), SQLite, HTML/CSS/JS sans framework. Hébergé sur Render (gratuit) et intégré dans *CHRONOS 2046* (Next.js + Three.js + Cloudflare Workers).
 
 ---
 
@@ -144,5 +146,6 @@ Variables (fichier `.env`, voir `.env.example`) : `PUBLIC_URL` (adresse publique
 
 - **Aycha Belkahla** : données, serveur, MCP
 - **Mariem Khalfaoui** : site, design, démo
+- **Haithem Rtibi** : intégration *CHRONOS 2046* (Borne Atari #5 & pont 3D)
 
 Nous avons utilisé **Claude** (Anthropic) pour apprendre MCP et FastAPI, relire le code et préparer les tests. Chaque ligne présentée a été comprise et testée par l'équipe.
